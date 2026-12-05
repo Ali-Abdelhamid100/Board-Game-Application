@@ -22,7 +22,7 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
 
     if (!in_bounds(x, y) ||
         board[x][y] != BLANK ||
-        sym < 1  sym > 9 
+        sym < 1 || sym > 9 
         is_number_used(sym)) {
         return false;
     }
