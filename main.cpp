@@ -1,6 +1,9 @@
 #include "BoardGame_Framework.h"
+#include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 
 void play_memory_tic_tac_toe() {
     auto ui = std::make_shared<MemoryConsoleUI>();
@@ -11,15 +14,24 @@ void play_memory_tic_tac_toe() {
     game.run();
 }
 
+void play_numerical_tic_tac_toe() {
+    auto ui = std::make_shared<NumericalBoardUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
-        std::cout << "\n==============================\n"
-            << "       FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Numerical Tic Tac Toe (3x3)\n"
-            << "2. Memory Tic Tac Toe (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+        std::cout << "\n=================================\n"
+                    << "      FCAI Board Games Menu      \n"
+                    << "=================================\n"
+                    << "1. Numerical Tic Tac Toe (3x3)\n"
+                    << "2. Memory Tic Tac Toe (3x3)\n"
+                    << "0. Exit\n"
+                    << "Choose a game: ";
 
         int choice;
 
@@ -36,7 +48,7 @@ int main() {
 
         switch (choice) {
         case 1:
-            // play_numerical_tic_tac_toe();
+            play_numerical_tic_tac_toe();
             break;
         case 2:
             play_memory_tic_tac_toe();

@@ -80,23 +80,64 @@ MemoryConsoleUI::MemoryConsoleUI()
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
-        std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_player_type(label);
 
-        switch (type) {
-        case bgf::PlayerType::RANDOM:
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        case bgf::PlayerType::HUMAN:
-        default:
-            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
-        }
-        };
+    std::string player1_name, player2_name;
+    int choice1, choice2;
 
-    return {
-        create_player("Player X", 'X'),
-        create_player("Player O", 'O')
-    };
+    std::cout << "Enter Player 1 name: ";
+    std::getline(std::cin >> std::ws, player1_name);
+
+    std::cout << "Choose Player 1 type:\n";
+    std::cout << "1. Human\n";
+    std::cout << "2. Random Computer\n";
+
+    std::cin >> choice1;
+
+    while (choice1 != 1 && choice1 != 2) {
+        std::cout << "Invalid choice. Enter 1 or 2: ";
+        std::cin >> choice1;
+    }
+
+    std::cout << "Enter Player 2 name: ";
+    std::getline(std::cin >> std::ws, player2_name);
+
+    std::cout << "Choose Player 2 type:\n";
+    std::cout << "1. Human\n";
+    std::cout << "2. Random Computer\n";
+
+    std::cin >> choice2;
+
+    while (choice2 != 1 && choice2 != 2) {
+        std::cout << "Invalid choice. Enter 1 or 2: ";
+        std::cin >> choice2;
+    }
+
+    std::shared_ptr<bgf::Player<char>> player1;
+    std::shared_ptr<bgf::Player<char>> player2;
+
+    if (choice1 == 1) {
+        player1 =std::make_shared<bgf::Player<char>>(
+            player1_name, 'X', bgf::PlayerType::HUMAN
+        );
+    }
+    else {
+        player1 = std::make_shared<bgf::RandomPlayer<char>>(
+            player1_name, 'X'
+        );
+    }
+
+    if (choice2 == 1) {
+        player2 = std::make_shared<bgf::Player<char>>(
+            player2_name, 'O', bgf::PlayerType::HUMAN
+        );
+    }
+    else {
+        player2 = std::make_shared<bgf::RandomPlayer<char>>(
+            player2_name, 'O'
+        );
+    }
+
+    return { player1, player2 };
 }
 
 std::optional<bgf::Move<char>> MemoryConsoleUI::get_human_move(const bgf::Player<char>& player) {
