@@ -2,7 +2,7 @@
 
 #include "BoardGame_Framework.h"
 
-// NumericalBoard Class
+// ==================== NumericalBoard ====================
 class NumericalBoard : public bgf::Board<int> {
 private:
     static constexpr int BLANK = 0;
@@ -17,7 +17,7 @@ public:
     std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
 };
 
-// NumericalBoardUI Class
+// ==================== NumericalBoardUI ====================
 class NumericalBoardUI : public bgf::ConsoleUI<int> {
 public:
  NumericalBoardUI();

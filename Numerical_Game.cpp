@@ -1,4 +1,8 @@
-#include "NumericalBoardGame.h"
+#include "Numerical_Game.h"
+#include <algorithm>
+#include <iostream>
+#include <limits>
+
 using namespace std;
 
 // check if number used
