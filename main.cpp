@@ -25,9 +25,9 @@ void play_numerical_tic_tac_toe() {
 
 int main() {
     while (true) {
-        std::cout << "\n=================================\n"
-                    << "      FCAI Board Games Menu      \n"
-                    << "=================================\n"
+        std::cout << "\n==================================\n"
+                    << "       FCAI Board Games Menu       \n"
+                    << "==================================\n"
                     << "1. Numerical Tic Tac Toe (3x3)\n"
                     << "2. Memory Tic Tac Toe (3x3)\n"
                     << "0. Exit\n"
