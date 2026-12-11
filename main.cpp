@@ -1,9 +1,19 @@
 #include "BoardGame_Framework.h"
+#include "4_x_4_XO_Game.h"
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
+
+void play_four_x_four_tic_tac_toe() {
+    auto ui = std::make_shared<four_x_four_XOConsoleUI>();
+    auto board = std::make_shared<four_x_four_XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void play_memory_tic_tac_toe() {
     auto ui = std::make_shared<MemoryConsoleUI>();
@@ -28,8 +38,17 @@ int main() {
         std::cout << "\n==================================\n"
                     << "       FCAI Board Games Menu       \n"
                     << "==================================\n"
-                    << "1. Numerical Tic Tac Toe (3x3)\n"
-                    << "2. Memory Tic Tac Toe (3x3)\n"
+                    << "1. SUS (3x3)\n"
+                    << "2. Four-in-a-Row (6x7)\n"
+                    << "3. 5x5 Tic-Tac-Toe\n"
+                    << "4. Word Tic-Tac-Toe (3x3)\n"
+                    << "5. Misere Tic-Tac-Toe (3x3)\n"
+                    << "6. Diamond Tic-Tac-Toe (5x5)\n"
+                    << "7. 4x4 Tic-Tac-Toe\n"
+                    << "8. Pyramid Tic-Tac-Toe\n"
+                    << "9. Numerical Tic-Tac-Toe (3x3)\n"
+                    << "10. Infinity Tic-Tac-Toe (3x3)\n"
+                    << "11. Memory Tic-Tac-Toe (3x3)\n"
                     << "0. Exit\n"
                     << "Choose a game: ";
 
@@ -48,9 +67,36 @@ int main() {
 
         switch (choice) {
         case 1:
-            play_numerical_tic_tac_toe();
+            
             break;
         case 2:
+            
+            break;
+        case 3:
+            
+            break;
+        case 4:
+            
+            break;
+        case 5:
+            
+            break;
+        case 6:
+            
+            break;
+        case 7:
+            play_four_x_four_tic_tac_toe();
+            break;
+        case 8:
+            
+            break;
+        case 9:
+            play_numerical_tic_tac_toe();
+            break;
+        case 10:
+            
+            break;
+        case 11:
             play_memory_tic_tac_toe();
             break;
 
