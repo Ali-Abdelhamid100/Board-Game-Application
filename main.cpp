@@ -1,10 +1,19 @@
 #include "BoardGame_Framework.h"
+#include "Pyramid_XO_Game.h"
 #include "4_x_4_XO_Game.h"
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
+
+void play_pyramid_tic_tac_toe() {
+    auto ui = std::make_shared<Pyramid_XOConsoleUI>();
+    auto board = std::make_shared<Pyramid_XOBoard>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void play_four_x_four_tic_tac_toe() {
     auto ui = std::make_shared<four_x_four_XOConsoleUI>();
@@ -88,7 +97,7 @@ int main() {
             play_four_x_four_tic_tac_toe();
             break;
         case 8:
-            
+            play_pyramid_tic_tac_toe();
             break;
         case 9:
             play_numerical_tic_tac_toe();
