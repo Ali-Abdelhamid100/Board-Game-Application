@@ -1,6 +1,8 @@
 #include "BoardGame_Framework.h"
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
+#include "Misere_Game.h"
+#include "Diamond_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -23,6 +25,23 @@ void play_numerical_tic_tac_toe() {
     game.run();
 }
 
+void play_misere_tic_tac_toe() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_diamond_tic_tac_toe() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main() {
     while (true) {
         std::cout << "\n==================================\n"
@@ -33,7 +52,7 @@ int main() {
                     << "3. 5x5 Tic-Tac-Toe\n"
                     << "4. Word Tic-Tac-Toe (3x3)\n"
                     << "5. Misere Tic-Tac-Toe (3x3)\n"
-                    << "6. Diamond Tic-Tac-Toe (5x5)\n"
+                    << "6. Diamond Tic-Tac-Toe (7x7)\n"
                     << "7. 4x4 Tic-Tac-Toe\n"
                     << "8. Pyramid Tic-Tac-Toe\n"
                     << "9. Numerical Tic-Tac-Toe (3x3)\n"
@@ -69,10 +88,10 @@ int main() {
             
             break;
         case 5:
-            
+            play_misere_tic_tac_toe();
             break;
         case 6:
-            
+            play_diamond_tic_tac_toe();
             break;
         case 7:
             
