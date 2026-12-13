@@ -7,14 +7,14 @@
 #include <optional>
 #include <vector>
 
-class XOBoard : public bgf::Board<char> {
+class five_by_five_XOBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
     int count_sequences(char symbol) const;
 
 public:
-    XOBoard();
+    five_by_five_XOBoard();
 
     bool update_board(const bgf::Move<char>& move) override;
     bool is_win(const bgf::Player<char>& player) const override;
@@ -26,9 +26,9 @@ public:
 };
 
 
-class XOConsoleUI : public bgf::ConsoleUI<char> {
+class five_by_five_XOConsoleUI : public bgf::ConsoleUI<char> {
 public:
-    XOConsoleUI();
+    five_by_five_XOConsoleUI();
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2>
         setup_players() override;

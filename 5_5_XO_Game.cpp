@@ -7,15 +7,15 @@
 using namespace std;
 
 
-// ==================== XOBoard ====================
+// ==================== five_by_five_XOBoard ====================
 
-XOBoard::XOBoard()
+five_by_five_XOBoard::five_by_five_XOBoard()
     : bgf::Board<char>(5, 5, BLANK) {
 }
 
 
 // Count all completed sequences of 3
-int XOBoard::count_sequences(char symbol) const {
+int five_by_five_XOBoard::count_sequences(char symbol) const {
 
     int count = 0;
 
@@ -54,7 +54,7 @@ int XOBoard::count_sequences(char symbol) const {
 
 
 // Update board
-bool XOBoard::update_board(const bgf::Move<char>& move) {
+bool five_by_five_XOBoard::update_board(const bgf::Move<char>& move) {
 
     int x = move.get_x();
     int y = move.get_y();
@@ -68,7 +68,7 @@ bool XOBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 // Check winner
-bool XOBoard::is_win(const bgf::Player<char>& player) const {
+bool five_by_five_XOBoard::is_win(const bgf::Player<char>& player) const {
 
     if (n_moves != 24)
         return false;
@@ -81,7 +81,7 @@ bool XOBoard::is_win(const bgf::Player<char>& player) const {
 
 
 // Check loser
-bool XOBoard::is_lose(const bgf::Player<char>& player) const {
+bool five_by_five_XOBoard::is_lose(const bgf::Player<char>& player) const {
 
     if (n_moves != 24)
         return false;
@@ -94,7 +94,7 @@ bool XOBoard::is_lose(const bgf::Player<char>& player) const {
 
 
 // Check draw
-bool XOBoard::is_draw(const bgf::Player<char>& player) const {
+bool five_by_five_XOBoard::is_draw(const bgf::Player<char>& player) const {
 
     if (n_moves != 24)
         return false;
@@ -107,7 +107,7 @@ bool XOBoard::is_draw(const bgf::Player<char>& player) const {
 
 // Get empty cells
 vector<bgf::Move<char>>
-XOBoard::get_valid_moves(char symbol) const {
+five_by_five_XOBoard::get_valid_moves(char symbol) const {
 
     vector<bgf::Move<char>> moves;
 
@@ -127,16 +127,16 @@ XOBoard::get_valid_moves(char symbol) const {
 }
 
 
-// ==================== XOConsoleUI ====================
+// ==================== five_by_five_XOConsoleUI ====================
 
-XOConsoleUI::XOConsoleUI()
+five_by_five_XOConsoleUI::five_by_five_XOConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
 
 
 // Setup players
 array<shared_ptr<bgf::Player<char>>, 2>
-XOConsoleUI::setup_players() {
+five_by_five_XOConsoleUI::setup_players() {
 
     string player1_name, player2_name;
 
@@ -221,7 +221,7 @@ XOConsoleUI::setup_players() {
 
 // Get human move
 optional<bgf::Move<char>>
-XOConsoleUI::get_human_move(const bgf::Player<char>& player) {
+five_by_five_XOConsoleUI::get_human_move(const bgf::Player<char>& player) {
 
     int x, y;
 

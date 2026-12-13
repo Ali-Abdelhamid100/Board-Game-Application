@@ -56,8 +56,8 @@ void play_numerical_tic_tac_toe() {
 }
 void play_5_5_XO() {
 
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
+    auto ui = std::make_shared<five_by_five_XOConsoleUI>();
+    auto board = std::make_shared<five_by_five_XOBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
