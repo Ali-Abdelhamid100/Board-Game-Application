@@ -67,25 +67,6 @@ bool XOBoard::update_board(const bgf::Move<char>& move) {
 
     return true;
 }
-
-
-// Undo move
-bool XOBoard::undo_move(const bgf::Move<char>& move) {
-
-    int x = move.get_x();
-    int y = move.get_y();
-
-    if (!in_bounds(x, y) ||
-        board[x][y] != move.get_symbol())
-        return false;
-
-    board[x][y] = BLANK;
-    --n_moves;
-
-    return true;
-}
-
-
 // Check winner
 bool XOBoard::is_win(const bgf::Player<char>& player) const {
 
@@ -123,14 +104,6 @@ bool XOBoard::is_draw(const bgf::Player<char>& player) const {
 
     return count_sequences(symbol) == count_sequences(opponent);
 }
-
-
-// Clone board
-unique_ptr<bgf::Board<char>> XOBoard::clone() const {
-
-    return make_unique<XOBoard>(*this);
-}
-
 
 // Get empty cells
 vector<bgf::Move<char>>
