@@ -1,5 +1,5 @@
 #include "Word_Game.h"
-
+#include<algorithm>
 #include <iostream>
 #include <fstream>
 #include <limits>
@@ -69,8 +69,14 @@ bool WordBoard::is_valid_word(
 
         word += letter;
     }
+   if (dictionary.find(word) != dictionary.end())
+    return true;
 
-    return dictionary.find(word) != dictionary.end();
+reverse(word.begin(), word.end());
+
+return dictionary.find(word) != dictionary.end(); 
+
+
 }
 
 
