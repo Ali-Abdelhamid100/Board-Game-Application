@@ -64,7 +64,7 @@ bool SUSBoard::is_win(const bgf::Player<char>& player) const {
     
         if (n_moves !=9) {return false;}
         if(s=='S') return scoreS > scoreU;
-        if(s='U') return scoreU > scoreS;     
+        if(s=='U') return scoreU > scoreS;     
         return false ;
 
 }
@@ -76,7 +76,7 @@ bool SUSBoard::is_lose(const bgf::Player<char>& player) const {
     
         if (n_moves !=9) {return false;}
         if(s=='S') return scoreS < scoreU;
-        if(s='U') return scoreU < scoreS;     
+        if(s=='U') return scoreU < scoreS;     
         return false ;
 
 }
