@@ -4,6 +4,8 @@
 #include "4_x_4_XO_Game.h"
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
+#include "SUS_Game.h"
+#include "Four_in_a_row_Game.h"
 #include "Misere_Game.h"
 #include "Diamond_Game.h"
 #include "5_5_XO_Game.h"
@@ -91,6 +93,27 @@ void play_diamond_tic_tac_toe() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_SUS() {
+
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Four_in_a_row() {
+
+    auto ui = std::make_shared<FourConsoleUI>();
+    auto board = std::make_shared<FourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==================================\n"
@@ -125,10 +148,10 @@ int main() {
 
         switch (choice) {
         case 1:
-            
+            play_SUS();
             break;
         case 2:
-            
+            play_Four_in_a_row();    
             break;
         case 3:
             play_5_5_XO();
@@ -157,6 +180,7 @@ int main() {
         case 11:
             play_memory_tic_tac_toe();
             break;
+        
 
         default:
             std::cout << "Invalid choice. Try again.\n";
