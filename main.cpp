@@ -5,7 +5,7 @@
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include "SUS_Game.h"
-#include "Four_in_a_row_Game.h"
+#include "Four-in-a-row_Game.h"
 #include "Misere_Game.h"
 #include "Diamond_Game.h"
 #include "5_5_XO_Game.h"

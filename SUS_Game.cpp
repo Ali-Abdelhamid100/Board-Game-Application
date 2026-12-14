@@ -1,4 +1,4 @@
-#include"SUSBoard.h"
+#include"SUS_Game.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
