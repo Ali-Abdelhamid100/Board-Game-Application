@@ -1,0 +1,41 @@
+file(REMOVE_RECURSE
+  "BoardGames.exe"
+  "BoardGames.exe.manifest"
+  "BoardGames.pdb"
+  "CMakeFiles/BoardGames.dir/4_x_4_XO_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/4_x_4_XO_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/5_5_XO_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/5_5_XO_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Diamond_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Diamond_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Four-in-a-row_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Four-in-a-row_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Games.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Games.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Infinity_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Infinity_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/MainWindow.cpp.obj"
+  "CMakeFiles/BoardGames.dir/MainWindow.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Memory_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Memory_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Misere_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Misere_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Numerical_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Numerical_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Pyramid_XO_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Pyramid_XO_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/SUS_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/SUS_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/Word_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/Word_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/XO_Game.cpp.obj"
+  "CMakeFiles/BoardGames.dir/XO_Game.cpp.obj.d"
+  "CMakeFiles/BoardGames.dir/main.cpp.obj"
+  "CMakeFiles/BoardGames.dir/main.cpp.obj.d"
+  "libBoardGames.dll.a"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/BoardGames.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

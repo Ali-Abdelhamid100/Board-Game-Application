@@ -1,0 +1,92 @@
+[
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\4_x_4_XO_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\4_x_4_XO_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/4_x_4_XO_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/4_x_4_XO_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\5_5_XO_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\5_5_XO_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/5_5_XO_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/5_5_XO_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Diamond_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Diamond_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Diamond_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Diamond_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Four-in-a-row_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Four-in-a-row_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Four-in-a-row_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Four-in-a-row_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Games.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Games.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Games.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Games.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Infinity_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Infinity_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Infinity_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Infinity_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\MainWindow.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\MainWindow.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/MainWindow.cpp",
+  "output": "CMakeFiles/BoardGames.dir/MainWindow.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Memory_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Memory_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Memory_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Memory_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Misere_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Misere_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Misere_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Misere_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Numerical_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Numerical_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Numerical_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Numerical_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Pyramid_XO_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Pyramid_XO_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Pyramid_XO_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Pyramid_XO_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\SUS_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\SUS_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/SUS_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/SUS_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\Word_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\Word_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/Word_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/Word_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\XO_Game.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\XO_Game.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/XO_Game.cpp",
+  "output": "CMakeFiles/BoardGames.dir/XO_Game.cpp.obj"
+},
+{
+  "directory": "C:/Users/HP/Board-Game-Application/build",
+  "command": "C:\\Qt\\Tools\\mingw1310_64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/BoardGames.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\BoardGames.dir\\main.cpp.obj -c C:\\Users\\HP\\Board-Game-Application\\main.cpp",
+  "file": "C:/Users/HP/Board-Game-Application/main.cpp",
+  "output": "CMakeFiles/BoardGames.dir/main.cpp.obj"
+}
+]

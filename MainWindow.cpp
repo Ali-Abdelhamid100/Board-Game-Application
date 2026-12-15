@@ -1,0 +1,439 @@
+#include "MainWindow.h"
+#include <QApplication>
+#include <QComboBox>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFormLayout>
+#include <QGraphicsProxyWidget>
+#include <QGraphicsScene>
+#include <QInputDialog>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QTimer>
+
+namespace {
+const QColor BLUE("#6cc4ff"), GOLD("#ffc857"), RED("#ff6b7d"), EDGE("#4a90d9");
+
+QFont font(int px, bool bold = false, bool italic = false) {
+    QFont f("Segoe UI");
+    f.setPixelSize(px);
+    f.setBold(bold);
+    f.setItalic(italic);
+    return f;
+}
+
+void text(QPainter& p, QRectF r, const QString& s, int px, QColor c = Qt::white,
+          int align = Qt::AlignCenter, bool bold = false, bool italic = false) {
+    p.setFont(font(px, bold, italic));
+    p.setPen(c);
+    p.drawText(r, align, s);
+}
+
+void box(QPainter& p, QRectF r, qreal radius, QColor edge = EDGE, QColor fill = QColor(14, 45, 84, 215)) {
+    p.setPen(QPen(edge, 1.6));
+    p.setBrush(fill);
+    p.drawRoundedRect(r, radius, radius);
+}
+
+void mark(QPainter& p, QRectF r, const QString& s, QColor o = GOLD) {
+    QPointF c = r.center();
+    qreal k = r.width() * 0.26;
+    p.setBrush(Qt::NoBrush);
+    if (s == "X") {
+        p.setPen(QPen(BLUE, r.width() * 0.11, Qt::SolidLine, Qt::RoundCap));
+        p.drawLine(c + QPointF(-k, -k), c + QPointF(k, k));
+        p.drawLine(c + QPointF(-k, k), c + QPointF(k, -k));
+    } else if (s == "O") {
+        p.setPen(QPen(o, r.width() * 0.11));
+        p.drawEllipse(c, k, k);
+    } else {
+        bool even = s.toInt() > 0 && s.toInt() % 2 == 0;
+        text(p, r, s, int(r.height() * 0.6), even ? GOLD : s == "#" ? BLUE : QColor("#e8f4ff"),
+             Qt::AlignCenter, true);
+    }
+}
+
+QLabel* label(QWidget* parent, QRect r, const QString& s, int px, const QString& color = "white") {
+    auto l = new QLabel(s, parent);
+    l->setGeometry(r);
+    l->setWordWrap(true);
+    l->setStyleSheet(QString("color:%1; font-size:%2px; background:transparent;").arg(color).arg(px));
+    return l;
+}
+
+QPushButton* button(QWidget* parent, QRect r, const QString& s, std::function<void()> action) {
+    auto b = new QPushButton(s, parent);
+    b->setGeometry(r);
+    b->setCursor(Qt::PointingHandCursor);
+    b->setStyleSheet(QString(
+        "QPushButton{color:white; background:#102f57; border:1px solid #4a90d9; border-radius:%1px;"
+        "font-size:21px; font-weight:600;} QPushButton:hover{background:#18437a;}"
+        "QPushButton:disabled{color:#5f7fa6; border-color:#2a4a74;}").arg(r.height() / 2 - 2));
+    QObject::connect(b, &QPushButton::clicked, action);
+    return b;
+}
+}  // namespace
+
+// ---------------- painting ----------------
+
+void Page::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing);
+    QRadialGradient g(836, 420, 950);
+    g.setColorAt(0, QColor("#0c2647"));
+    g.setColorAt(1, QColor("#040d1e"));
+    p.fillRect(rect(), g);
+
+    p.setPen(QPen(QColor(60, 120, 190, 60), 1.4));   // circuit traces
+    for (int i = 0; i < 6; ++i) {
+        int y = 135 + i * 24;
+        QPolygon left({{0, y}, {40 + i * 12, y}, {80 + i * 12, y + 40}});
+        QPolygon right({{1672, y + 500}, {1600 - i * 14, y + 500}, {1560 - i * 14, y + 540}});
+        p.drawPolyline(left);
+        p.drawPolyline(right);
+        p.drawEllipse(left.last(), 4, 4);
+        p.drawEllipse(right.last(), 4, 4);
+    }
+    p.setPen(QColor("#2b5a8f"));
+    p.drawLine(0, 103, 1672, 103);
+    p.drawLine(0, 826, 1672, 826);
+
+    p.setPen(QPen(QColor("#2f9be0"), 6));
+    p.setBrush(QColor("#0b2342"));
+    p.drawEllipse(QPoint(75, 52), 41, 41);
+    p.setPen(QPen(GOLD, 2));
+    p.drawEllipse(QPoint(75, 52), 35, 35);
+    text(p, {34, 11, 82, 82}, "FCAI", 25, GOLD, Qt::AlignCenter, true);
+
+    int left = Qt::AlignLeft | Qt::AlignVCenter;
+    text(p, {138, 8, 380, 28}, "Cairo University", 22, Qt::white, left);
+    text(p, {138, 35, 380, 22}, "Faculty of Computers and", 18, Qt::white, left);
+    text(p, {138, 55, 380, 22}, "Artificial Intelligence", 18, Qt::white, left);
+    text(p, {138, 76, 400, 20}, "CS213 - Object Oriented Programming | Assignment 3 (Version 6.0)", 12, Qt::white, left);
+    text(p, {436, 12, 800, 50}, "CS213 – Board Game Application", 36, Qt::white, Qt::AlignCenter, true);
+    text(p, {636, 58, 400, 34}, subtitle, 26, GOLD, Qt::AlignCenter, false, true);
+    text(p, {636, 852, 400, 34}, "Think   •   Code   •   Innovate", 24, GOLD, Qt::AlignCenter, false, true);
+    p.setPen(QPen(GOLD, 1.4));
+    p.drawLine(545, 74, 688, 74);
+    p.drawLine(985, 74, 1125, 74);
+    p.drawLine(312, 869, 650, 869);
+    p.drawLine(1020, 869, 1360, 869);
+    text(p, {30, 888, 600, 22}, "Connected to bgf::GameEngine | Framework: Active", 14, Qt::white, left);
+    text(p, {1040, 888, 600, 22}, QString("Qt %1 | Cairo University FCAI - 2026-2027").arg(qVersion()),
+         14, Qt::white, Qt::AlignRight | Qt::AlignVCenter);
+}
+
+GameCard::GameCard(int id, QWidget* parent) : QAbstractButton(parent), id(id) {
+    setCursor(Qt::PointingHandCursor);
+    setAttribute(Qt::WA_Hover);
+}
+
+void GameCard::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing);
+    box(p, QRectF(rect()).adjusted(1, 1, -1, -1), 14, underMouse() ? GOLD : EDGE);
+    const GameInfo& info = gameInfo(id);
+    ::text(p, {0, 16, qreal(width()), 36}, info.title, 22);
+
+    int rows = info.preview.size(), cols = info.preview[0].size();
+    qreal s = qMin(58.0, qMin(204.0 / cols, 186.0 / rows));
+    qreal x0 = (width() - s * cols) / 2, y0 = 68 + (184 - s * rows) / 2;
+    bool tiles = id == NUMERICAL || id == MEMORY;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            QChar ch = info.preview[r][c];
+            if (ch == ' ') continue;
+            QRectF cell(x0 + c * s, y0 + r * s, s, s);
+            if (tiles) box(p, cell.adjusted(3, 3, -3, -3), 5);
+            else if (id != INFINITY_XO) box(p, cell, 1, BLUE, Qt::transparent);
+            if (ch != '.') mark(p, cell, ch, id == FIVE ? RED : GOLD);
+        }
+    if (id == INFINITY_XO) {
+        p.setPen(QPen(BLUE, 2));
+        for (int i = 1; i < 3; ++i) {
+            p.drawLine(QPointF(x0 + i * s, y0), QPointF(x0 + i * s, y0 + 3 * s));
+            p.drawLine(QPointF(x0, y0 + i * s), QPointF(x0 + 3 * s, y0 + i * s));
+        }
+    }
+}
+
+QRectF BoardView::cellRect(int row, int col) const {
+    int rows = cells.size(), cols = cells[0].size();
+    qreal gap = rows > 5 ? 6 : 14;
+    qreal s = qMin(126.0, qMin((width() - 40.0) / cols - gap, (height() - 90.0) / rows - gap));
+    qreal x0 = (width() - cols * (s + gap) + gap) / 2;
+    qreal y0 = (height() - 50 - rows * (s + gap) + gap) / 2 + 10;
+    return {x0 + col * (s + gap), y0 + row * (s + gap), s, s};
+}
+
+void BoardView::paintEvent(QPaintEvent*) {
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing);
+    box(p, QRectF(rect()).adjusted(1, 1, -1, -1), 16);
+    for (int r = 0; r < cells.size(); ++r)
+        for (int c = 0; c < cells[r].size(); ++c) {
+            const QString v = cells[r][c];
+            if (v == "-") continue;
+            QRectF cell = cellRect(r, c);
+            bool glow = selected == QPoint(r, c) || last == QPoint(r, c);
+            box(p, cell, 10, glow ? GOLD : EDGE, QColor(20, 62, 108));
+            if (glow) box(p, cell.adjusted(-3, -3, 3, 3), 12, QColor(255, 200, 87, 90), Qt::transparent);
+            text(p, cell.adjusted(0, 3, -8, 0), QString::number(c), 16, BLUE, Qt::AlignTop | Qt::AlignRight);
+            if (!v.isEmpty()) mark(p, cell, v);
+        }
+    text(p, {0, height() - 52.0, qreal(width()), 30},
+         selected.x() < 0 ? "Select an empty square to place your mark" : "Select an adjacent empty square", 20);
+}
+
+void BoardView::mousePressEvent(QMouseEvent* e) {
+    for (int r = 0; r < cells.size(); ++r)
+        for (int c = 0; c < cells[r].size(); ++c)
+            if (cells[r][c] != "-" && cellRect(r, c).contains(e->pos()) && clicked) {
+                clicked(r, c);
+                return;
+            }
+}
+
+// ---------------- window ----------------
+
+MainWindow::MainWindow() {
+    setup[0].name = "Player 1";
+    setup[1].name = "Player 2";
+    stack = new QStackedWidget;
+    stack->setFixedSize(1672, 916);
+    buildMenu();
+    buildGamePage();
+
+    auto scene = new QGraphicsScene(this);
+    scene->addWidget(stack);
+    auto view = new ScaledView(scene);
+    view->setFrameShape(QFrame::NoFrame);
+    view->setBackgroundBrush(QColor("#040d1e"));
+    view->setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    setCentralWidget(view);
+    setWindowTitle("Cairo University : FCAI | CS213 - Object Oriented Programming | Board Suite v6.0");
+    resize(1280, 701);
+}
+
+void MainWindow::buildMenu() {
+    menu = new Page;
+    menu->subtitle = "Choose a Game to Play";
+    stack->addWidget(menu);
+    const int x[] = {32, 304, 575, 847, 1118, 1389, 165, 437, 710, 983, 1256};
+    for (int i = 0; i < 11; ++i) {
+        auto card = new GameCard(i, menu);
+        card->setGeometry(x[i], i < 6 ? 199 : 491, 250, i < 6 ? 271 : 266);
+        connect(card, &QAbstractButton::clicked, this, [this, i] { chooseGame(i); });
+    }
+    button(menu, {1228, 26, 209, 52}, "❓  Rules && Help", [this] {
+        QString all;
+        for (int i = 0; i < 11; ++i) all += "<b>" + gameInfo(i).title + "</b><br>" +
+            QString(gameInfo(i).rules).replace("\n", " ") + "<br>";
+        QMessageBox::information(this, "Rules & Help", all);
+    });
+    button(menu, {1460, 26, 176, 52}, "👤  Player ▾", [this] {
+        for (int i = 0; i < 2; ++i) {
+            bool ok;
+            QString n = QInputDialog::getText(this, "Player", QString("Name of player %1:").arg(i + 1),
+                                              QLineEdit::Normal, setup[i].name, &ok);
+            if (ok && !n.trimmed().isEmpty()) setup[i].name = n.trimmed();
+        }
+    });
+    button(menu, {30, 839, 181, 45}, "⚙  Settings", [this] {
+        delayMs = QInputDialog::getInt(this, "Settings", "Computer move delay (ms):", delayMs, 100, 3000, 100);
+    });
+    button(menu, {1504, 839, 136, 45}, "Exit", [this] { close(); });
+}
+
+void MainWindow::buildGamePage() {
+    game = new Page;
+    stack->addWidget(game);
+    auto back = [this] { ++generation; session.reset(); stack->setCurrentWidget(menu); };
+    button(game, {1225, 23, 210, 52}, "←  Back to Menu", back);
+    button(game, {1457, 23, 185, 52}, "❓  Rules && Help", [this] { showRules(); });
+    button(game, {30, 839, 181, 45}, "⚙  Settings", [this] {
+        delayMs = QInputDialog::getInt(this, "Settings", "Computer move delay (ms):", delayMs, 100, 3000, 100);
+    });
+    button(game, {1504, 839, 136, 45}, "Exit", [this] { close(); });
+
+    matchLabel = label(game, {453, 130, 768, 50}, "", 32);
+    matchLabel->setAlignment(Qt::AlignCenter);
+
+    for (QRect r : {QRect(30, 201, 396, 556), QRect(1250, 201, 392, 556)}) {
+        auto panel = new QWidget(game);
+        panel->setGeometry(r);
+        panel->setAttribute(Qt::WA_StyledBackground);
+        panel->setStyleSheet("background:rgba(14,45,84,215); border:1px solid #4a90d9; border-radius:16px;");
+    }
+    label(game, {30, 222, 396, 34}, "Game Status && Settings", 24)->setAlignment(Qt::AlignCenter);
+    nameLabel = label(game, {55, 287, 350, 52}, "", 20);
+    label(game, {55, 353, 300, 28}, "Current Turn:", 20);
+    chip1 = label(game, {55, 385, 165, 43}, "", 18);
+    chip2 = label(game, {236, 385, 167, 43}, "", 18);
+    status = label(game, {55, 442, 350, 80}, "", 20);
+    info1 = label(game, {55, 525, 165, 100}, "", 20);
+    info2 = label(game, {236, 525, 167, 100}, "", 20);
+    button(game, {55, 642, 174, 40}, "⟳ Restart Game", [this] {
+        ++generation; session->restart(); refresh(); scheduleComputer();
+    });
+    undoButton = button(game, {242, 642, 161, 40}, "↶ Undo Move", [this] {
+        ++generation; session->undo(); refresh(); scheduleComputer();
+    });
+    button(game, {55, 693, 348, 42}, "🏠  Main Menu", back);
+
+    label(game, {1250, 222, 392, 34}, "Game Information && Rules", 24)->setAlignment(Qt::AlignCenter);
+    rules = label(game, {1272, 287, 350, 195}, "", 18);
+    rules->setAlignment(Qt::AlignTop);
+    moves = new QListWidget(game);
+    moves->setGeometry(1272, 492, 347, 244);
+    moves->setStyleSheet("QListWidget{color:white; font-size:18px; background:#0d2a4c;"
+                         "border:1px solid #3a6ea8; border-radius:8px; padding:4px;}");
+
+    board = new BoardView(game);
+    board->setGeometry(453, 201, 768, 556);
+    board->clicked = [this](int r, int c) { cellClicked(r, c); };
+}
+
+// Ask for names and player types, then start
+void MainWindow::chooseGame(int id) {
+    QDialog d(this);
+    d.setWindowTitle(gameInfo(id).title);
+    QFormLayout form(&d);
+    QLineEdit names[2];
+    QComboBox kinds[2];
+    for (int i = 0; i < 2; ++i) {
+        names[i].setText(setup[i].name);
+        kinds[i].addItems({"Human", "Random Computer"});
+        if (gameInfo(id).smart) kinds[i].addItem("Smart AI");
+        form.addRow(QString("Player %1 name").arg(i + 1), &names[i]);
+        form.addRow(QString("Player %1 type").arg(i + 1), &kinds[i]);
+    }
+    QDialogButtonBox ok(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    form.addRow(&ok);
+    connect(&ok, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+    connect(&ok, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    if (d.exec() != QDialog::Accepted) return;
+
+    for (int i = 0; i < 2; ++i) {
+        setup[i].name = names[i].text().isEmpty() ? QString("Player %1").arg(i + 1) : names[i].text();
+        setup[i].kind = Kind(kinds[i].currentIndex());
+    }
+    currentId = id;
+    ++generation;
+    session = GameSession::create(id, setup[0], setup[1]);
+    game->subtitle = gameInfo(id).title;
+    game->update();
+    stack->setCurrentWidget(game);
+    refresh();
+    scheduleComputer();
+}
+
+void MainWindow::showRules() {
+    QMessageBox::information(this, gameInfo(currentId).title, gameInfo(currentId).rules);
+}
+
+void MainWindow::refresh() {
+    const QString s1 = currentId == SUS ? "S" : currentId == NUMERICAL ? "Odd" : "X";
+    const QString s2 = currentId == SUS ? "U" : currentId == NUMERICAL ? "Even" : "O";
+    const QStringList kinds = {"Human", "Computer", "Smart AI"};
+
+    matchLabel->setText(setup[0].name + " vs " + setup[1].name);
+    nameLabel->setText("Game Name:\n" + gameInfo(currentId).title);
+    chip1->setText(QString("  %1 (%2)").arg(setup[0].name, s1));
+    chip2->setText(QString("  %1 (%2)").arg(setup[1].name, s2));
+    auto style = [this](QLabel* l, int i, const QString& color) {
+        bool active = session->turn() == i;
+        l->setStyleSheet(QString("color:%1; font-size:18px; border-radius:8px; border:%2px solid %1;"
+                                 "background:%3;").arg(color).arg(active ? 2 : 1).arg(active ? "#1b4a80" : "#102f57"));
+    };
+    style(chip1, 0, "#6cc4ff");
+    style(chip2, 1, "#ffc857");
+    status->setText("Score / Status:\n" + session->message());
+    info1->setText(QString("Player 1:\n%1 (%2)\n%3").arg(kinds[setup[0].kind], s1, setup[0].name));
+    info2->setText(QString("Player 2:\n%1 (%2)\n%3").arg(kinds[setup[1].kind], s2, setup[1].name));
+    rules->setText("<b>" + gameInfo(currentId).title + " Rules:</b><br>• " +
+                   QString(gameInfo(currentId).rules).replace("\n", "<br>• "));
+
+    moves->clear();
+    const auto log = session->history();
+    for (int i = 0; i < log.size(); ++i) {
+        const Step& m = log[i];
+        QString where = currentId == MEMORY && !session->over() ? "(hidden)"
+                        : QString("(%1,%2)").arg(m.x).arg(m.y);
+        if (m.fx >= 0) where = QString("(%1,%2) → ").arg(m.fx).arg(m.fy) + where;
+        if (currentId == WORD || currentId == NUMERICAL)
+            where += " = " + (currentId == WORD ? QString(QChar(m.value)).toUpper() : QString::number(m.value));
+        moves->addItem(QString("Move %1: P%2 (%3)    %4").arg(i + 1).arg(i % 2 + 1)
+                           .arg(i % 2 ? s2 : s1, where));
+    }
+    moves->scrollToBottom();
+    undoButton->setEnabled(!log.isEmpty());
+
+    board->cells = session->cells();
+    // "-" means no cell here; Memory uses "#" for a hidden mark
+    if (currentId == DIAMOND || currentId == PYRAMID)
+        for (auto& row : board->cells) row.replaceInStrings("#", "-");
+    board->selected = {-1, -1};
+    board->last = log.isEmpty() || currentId == MEMORY ? QPoint(-1, -1) : QPoint(log.last().x, log.last().y);
+    board->update();
+}
+
+void MainWindow::cellClicked(int r, int c) {
+    if (!session || session->over() || setup[session->turn()].kind != HUMAN_P) return;
+    Step s{r, c};
+    const QString mine = session->turn() == 0 ? "X" : "O";
+    s.value = mine[0].unicode();
+    bool ok = true;
+
+    if (currentId == SUS) {
+        s.value = session->turn() == 0 ? 'S' : 'U';
+    } else if (currentId == FOURX4) {
+        if (board->cells[r][c] == mine) {           // first click: pick a token
+            board->selected = {r, c};
+            board->update();
+            return;
+        }
+        if (board->selected.x() < 0) return;
+        s.fx = board->selected.x();
+        s.fy = board->selected.y();
+    } else if ((currentId == WORD || currentId == NUMERICAL) && board->cells[r][c].isEmpty()) {
+        QStringList choices;
+        if (currentId == WORD) {
+            for (char ch = 'A'; ch <= 'Z'; ++ch) choices << QString(QChar(ch));
+        } else {
+            for (int n = session->turn() + 1; n <= 9; n += 2) {
+                bool used = false;
+                for (const auto& row : board->cells) used |= row.contains(QString::number(n));
+                if (!used) choices << QString::number(n);
+            }
+        }
+        QString pick = QInputDialog::getItem(this, "Your move", "Choose:", choices, 0, false, &ok);
+        if (!ok) return;
+        s.value = currentId == WORD ? pick[0].unicode() : pick.toInt();
+    }
+
+    if (!session->play(s)) {
+        QMessageBox::warning(this, "Invalid move", "That move is not allowed. Try another square.");
+        return;
+    }
+    ++generation;
+    refresh();
+    if (session->over()) QMessageBox::information(this, "Game over", session->message());
+    else scheduleComputer();
+}
+
+void MainWindow::scheduleComputer() {
+    if (!session || session->over() || setup[session->turn()].kind == HUMAN_P) return;
+    const int ticket = generation;
+    QTimer::singleShot(delayMs, this, [this, ticket] {
+        if (ticket != generation || !session) return;
+        if (!session->playComputer()) return;
+        refresh();
+        if (session->over()) QMessageBox::information(this, "Game over", session->message());
+        else scheduleComputer();
+    });
+}

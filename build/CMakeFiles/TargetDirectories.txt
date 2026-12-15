@@ -1,0 +1,3 @@
+C:/Users/HP/Board-Game-Application/build/CMakeFiles/BoardGames.dir
+C:/Users/HP/Board-Game-Application/build/CMakeFiles/edit_cache.dir
+C:/Users/HP/Board-Game-Application/build/CMakeFiles/rebuild_cache.dir
