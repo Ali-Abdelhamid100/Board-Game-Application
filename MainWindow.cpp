@@ -1,6 +1,10 @@
 #include "MainWindow.h"
 #include <QApplication>
-#include <QComboBox>
+#include <QButtonGroup>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QKeyEvent>
+#include <QVBoxLayout>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFormLayout>
@@ -74,6 +78,52 @@ QPushButton* button(QWidget* parent, QRect r, const QString& s, std::function<vo
     QObject::connect(b, &QPushButton::clicked, action);
     return b;
 }
+
+// Themed tile picker: tap a tile, or just press the key on the keyboard
+class Picker : public QDialog {
+public:
+    QString result;
+    Picker(QWidget* parent, const QString& title, const QStringList& items,
+           const QStringList& allowed, int perRow) : QDialog(parent), allowed(allowed) {
+        setWindowTitle(title);
+        auto root = new QVBoxLayout(this);
+        auto head = new QLabel(title);
+        head->setAlignment(Qt::AlignCenter);
+        head->setStyleSheet("color:#ffc857; font-size:24px; font-weight:700; font-style:italic;");
+        root->addWidget(head);
+        auto grid = new QGridLayout;
+        grid->setSpacing(8);
+        for (int i = 0; i < items.size(); ++i) {
+            auto b = new QPushButton(items[i]);
+            b->setFixedSize(58, 58);
+            b->setFocusPolicy(Qt::NoFocus);
+            b->setCursor(Qt::PointingHandCursor);
+            b->setEnabled(allowed.contains(items[i]));
+            b->setStyleSheet(
+                "QPushButton{color:#ffc857; background:#143e6c; border:2px solid #4a90d9;"
+                "border-radius:10px; font-size:26px; font-weight:700; padding:0; min-width:0;}"
+                "QPushButton:hover{border-color:#ffc857; background:#1b4a80;}"
+                "QPushButton:disabled{color:#3d5b82; background:#0d2a4c; border-color:#22416a;}");
+            connect(b, &QPushButton::clicked, this, [this, t = items[i]] { result = t; accept(); });
+            grid->addWidget(b, i / perRow, i % perRow);
+        }
+        root->addLayout(grid);
+        auto tip = new QLabel("Tip: press the key on your keyboard");
+        tip->setAlignment(Qt::AlignCenter);
+        tip->setStyleSheet("color:#6cc4ff; font-size:14px;");
+        root->addWidget(tip);
+    }
+
+protected:
+    void keyPressEvent(QKeyEvent* e) override {
+        const QString k = e->text().toUpper();
+        if (!k.isEmpty() && allowed.contains(k)) { result = k; accept(); return; }
+        QDialog::keyPressEvent(e);
+    }
+
+private:
+    QStringList allowed;
+};
 }  // namespace
 
 // ---------------- painting ----------------
@@ -300,27 +350,60 @@ void MainWindow::buildGamePage() {
 
 // Ask for names and player types, then start
 void MainWindow::chooseGame(int id) {
+    const GameInfo& info = gameInfo(id);
+    const QString marks[2] = {id == SUS ? "S" : id == NUMERICAL ? "Odd numbers" : "X",
+                              id == SUS ? "U" : id == NUMERICAL ? "Even numbers" : "O"};
+    const QString colors[2] = {"#6cc4ff", "#ffc857"};
+
     QDialog d(this);
-    d.setWindowTitle(gameInfo(id).title);
-    QFormLayout form(&d);
-    QLineEdit names[2];
-    QComboBox kinds[2];
+    d.setWindowTitle(info.title);
+    d.setMinimumWidth(470);
+    auto root = new QVBoxLayout(&d);
+    root->setSpacing(10);
+    auto title = new QLabel(info.title);
+    title->setAlignment(Qt::AlignCenter);
+    title->setStyleSheet("color:#ffc857; font-size:28px; font-weight:700; font-style:italic;");
+    root->addWidget(title);
+
+    QLineEdit* names[2];
+    QButtonGroup* kinds[2];
+    const QStringList labels = {"Human", "Random Computer", "Smart AI"};
     for (int i = 0; i < 2; ++i) {
-        names[i].setText(setup[i].name);
-        kinds[i].addItems({"Human", "Random Computer"});
-        if (gameInfo(id).smart) kinds[i].addItem("Smart AI");
-        form.addRow(QString("Player %1 name").arg(i + 1), &names[i]);
-        form.addRow(QString("Player %1 type").arg(i + 1), &kinds[i]);
+        auto head = new QLabel(QString("Player %1  (%2)").arg(i + 1).arg(marks[i]));
+        head->setStyleSheet(QString("color:%1; font-size:20px; font-weight:600;").arg(colors[i]));
+        root->addWidget(head);
+        names[i] = new QLineEdit(setup[i].name);
+        root->addWidget(names[i]);
+
+        auto row = new QHBoxLayout;
+        kinds[i] = new QButtonGroup(&d);
+        const int count = info.smart ? 3 : 2;
+        for (int k = 0; k < count; ++k) {
+            auto btn = new QPushButton(labels[k]);
+            btn->setCheckable(true);
+            btn->setCursor(Qt::PointingHandCursor);
+            btn->setStyleSheet(QString(
+                "QPushButton{color:white; background:#102f57; border:2px solid #2a4a74; border-radius:10px;"
+                "padding:9px 6px; font-size:16px; min-width:0;}"
+                "QPushButton:hover{border-color:#4a90d9;}"
+                "QPushButton:checked{background:#1b4a80; border-color:%1; color:%1; font-weight:700;}")
+                .arg(colors[i]));
+            btn->setChecked(k == qMin(int(setup[i].kind), count - 1));
+            kinds[i]->addButton(btn, k);
+            row->addWidget(btn);
+        }
+        root->addLayout(row);
     }
     QDialogButtonBox ok(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
-    form.addRow(&ok);
+    ok.button(QDialogButtonBox::Ok)->setText("Start Game");
+    root->addWidget(&ok);
     connect(&ok, &QDialogButtonBox::accepted, &d, &QDialog::accept);
     connect(&ok, &QDialogButtonBox::rejected, &d, &QDialog::reject);
     if (d.exec() != QDialog::Accepted) return;
 
     for (int i = 0; i < 2; ++i) {
-        setup[i].name = names[i].text().isEmpty() ? QString("Player %1").arg(i + 1) : names[i].text();
-        setup[i].kind = Kind(kinds[i].currentIndex());
+        setup[i].name = names[i]->text().isEmpty() ? QString("Player %1").arg(i + 1) : names[i]->text();
+        setup[i].kind = Kind(kinds[i]->checkedId());
     }
     currentId = id;
     ++generation;
@@ -387,7 +470,6 @@ void MainWindow::cellClicked(int r, int c) {
     Step s{r, c};
     const QString mine = session->turn() == 0 ? "X" : "O";
     s.value = mine[0].unicode();
-    bool ok = true;
 
     if (currentId == SUS) {
         s.value = session->turn() == 0 ? 'S' : 'U';
@@ -401,19 +483,23 @@ void MainWindow::cellClicked(int r, int c) {
         s.fx = board->selected.x();
         s.fy = board->selected.y();
     } else if ((currentId == WORD || currentId == NUMERICAL) && board->cells[r][c].isEmpty()) {
-        QStringList choices;
+        QStringList all, allowed;
         if (currentId == WORD) {
-            for (char ch = 'A'; ch <= 'Z'; ++ch) choices << QString(QChar(ch));
+            for (char ch = 'A'; ch <= 'Z'; ++ch) all << QString(QChar(ch));
+            allowed = all;
         } else {
-            for (int n = session->turn() + 1; n <= 9; n += 2) {
+            for (int n = 1; n <= 9; ++n) {
+                const QString t = QString::number(n);
+                all << t;
                 bool used = false;
-                for (const auto& row : board->cells) used |= row.contains(QString::number(n));
-                if (!used) choices << QString::number(n);
+                for (const auto& row : board->cells) used |= row.contains(t);
+                if (n % 2 == (session->turn() == 0 ? 1 : 0) && !used) allowed << t;
             }
         }
-        QString pick = QInputDialog::getItem(this, "Your move", "Choose:", choices, 0, false, &ok);
-        if (!ok) return;
-        s.value = currentId == WORD ? pick[0].unicode() : pick.toInt();
+        Picker pick(this, currentId == WORD ? "Type or tap a letter" : "Choose your number",
+                    all, allowed, currentId == WORD ? 7 : 3);
+        if (pick.exec() != QDialog::Accepted) return;
+        s.value = currentId == WORD ? pick.result[0].unicode() : pick.result.toInt();
     }
 
     if (!session->play(s)) {

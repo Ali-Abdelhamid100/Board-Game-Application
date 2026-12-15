@@ -1611,6 +1611,7 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj: C:/Users/HP/Board-Game-Application
   C:/Qt/6.12.0/mingw_64/include/QtCore/qversiontagging.h \
   C:/Qt/6.12.0/mingw_64/include/QtCore/qxptype_traits.h \
   C:/Qt/6.12.0/mingw_64/include/QtCore/qyieldcpu.h \
+  C:/Qt/6.12.0/mingw_64/include/QtGui/QKeyEvent \
   C:/Qt/6.12.0/mingw_64/include/QtGui/QMouseEvent \
   C:/Qt/6.12.0/mingw_64/include/QtGui/QPainter \
   C:/Qt/6.12.0/mingw_64/include/QtGui/QTransform \
@@ -1661,13 +1662,15 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj: C:/Users/HP/Board-Game-Application
   C:/Qt/6.12.0/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.12.0/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QApplication \
-  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QComboBox \
+  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QButtonGroup \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialog \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialogButtonBox \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QFormLayout \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsProxyWidget \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsScene \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsView \
+  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGridLayout \
+  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QHBoxLayout \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QInputDialog \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLabel \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLayout \
@@ -1677,6 +1680,7 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj: C:/Users/HP/Board-Game-Application
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QMessageBox \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/QStackedWidget \
+  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QVBoxLayout \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractbutton.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractitemview.h \
@@ -1685,7 +1689,7 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj: C:/Users/HP/Board-Game-Application
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qapplication.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qboxlayout.h \
-  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qbuttongroup.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialog.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/Qt/6.12.0/mingw_64/include/QtWidgets/qformlayout.h \
@@ -4178,6 +4182,8 @@ C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/refw
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qswap.h:
 
+C:/Qt/6.12.0/mingw_64/include/QtWidgets/QVBoxLayout:
+
 C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/move.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtGui/qimage.h:
@@ -4378,11 +4384,11 @@ C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/strin
 
 C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h:
 
-C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list:
+C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/string_view:
 
 C:/Qt/6.12.0/mingw_64/include/QtWidgets/qlineedit.h:
 
-C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/string_view:
+C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list:
 
 C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_list.h:
 
@@ -4602,6 +4608,8 @@ C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/limits.h:
 
 C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdlib.h:
 
+C:/Qt/6.12.0/mingw_64/include/QtWidgets/QHBoxLayout:
+
 C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/malloc.h:
 
 C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/process.h:
@@ -4802,8 +4810,6 @@ C:/Qt/6.12.0/mingw_64/include/QtCore/qtversionchecks.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qutf8stringview.h:
 
-C:/Qt/6.12.0/mingw_64/include/QtWidgets/qcombobox.h:
-
 C:/Qt/6.12.0/mingw_64/include/QtCore/qvector.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qyieldcpu.h:
@@ -4878,6 +4884,8 @@ C:/Qt/6.12.0/mingw_64/include/QtCore/QObject:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/QRect:
 
+C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGridLayout:
+
 C:/Qt/6.12.0/mingw_64/include/QtCore/QSize:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/QSizeF:
@@ -4912,6 +4920,8 @@ C:/Qt/6.12.0/mingw_64/include/QtCore/qeventloop.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qmap.h:
 
+C:/Qt/6.12.0/mingw_64/include/QtWidgets/qbuttongroup.h:
+
 C:/Qt/6.12.0/mingw_64/include/QtCore/qfunctionaltools_impl.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qhash.h:
@@ -4944,6 +4954,8 @@ C:/Qt/6.12.0/mingw_64/include/QtCore/qrect.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qscopedpointer.h:
 
+C:/Qt/6.12.0/mingw_64/include/QtWidgets/QButtonGroup:
+
 C:/Qt/6.12.0/mingw_64/include/QtCore/qshareddata.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qshareddata_impl.h:
@@ -4957,6 +4969,10 @@ C:/Qt/6.12.0/mingw_64/include/QtCore/qfile.h:
 C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_map.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtCore/qvarlengtharray.h:
+
+C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_multimap.h:
+
+C:/Qt/6.12.0/mingw_64/include/QtGui/QKeyEvent:
 
 C:/Qt/6.12.0/mingw_64/include/QtGui/QTransform:
 
@@ -4976,9 +4992,9 @@ C:/Qt/6.12.0/mingw_64/include/QtGui/qguiapplication.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtGui/qicon.h:
 
-C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLineEdit:
-
 C:/Qt/6.12.0/mingw_64/include/QtWidgets/qlistwidget.h:
+
+C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLineEdit:
 
 C:/Qt/6.12.0/mingw_64/include/QtGui/qinputdevice.h:
 
@@ -5021,8 +5037,6 @@ C:/Qt/6.12.0/mingw_64/include/QtGui/qvalidator.h:
 C:/Qt/6.12.0/mingw_64/include/QtGui/qwindowdefs.h:
 
 C:/Qt/6.12.0/mingw_64/include/QtGui/qwindowdefs_win.h:
-
-C:/Qt/6.12.0/mingw_64/include/QtWidgets/QComboBox:
 
 C:/Qt/6.12.0/mingw_64/include/QtWidgets/QFormLayout:
 
@@ -5089,8 +5103,6 @@ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qtabwidget.h:
 C:/Qt/6.12.0/mingw_64/include/QtWidgets/qtwidgetsexports.h:
 
 C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/list.tcc:
-
-C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_multimap.h:
 
 C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/climits:
 

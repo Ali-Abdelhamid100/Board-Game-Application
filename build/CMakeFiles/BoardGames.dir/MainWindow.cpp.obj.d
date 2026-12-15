@@ -442,23 +442,15 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qguiapplication.h \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qinputmethod.h \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qguiapplication_platform.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QComboBox \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qcombobox.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialog \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialog.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialogButtonBox \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QFormLayout \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qformlayout.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLayout \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QButtonGroup \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qbuttongroup.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGridLayout \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qlayout.h \
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qboxlayout.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgridlayout.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsProxyWidget \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicsproxywidget.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicswidget.h \
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/Qt/6.12.0/mingw_64/include/QtGui/QKeyEvent \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qevent.h \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qeventpoint.h \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qvector2d.h \
@@ -473,6 +465,18 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj: \
  C:/Qt/6.12.0/mingw_64/include/QtCore/QSizeF \
  C:/Qt/6.12.0/mingw_64/include/QtGui/QTransform \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qscreen_platform.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QVBoxLayout \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialog \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialog.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialogButtonBox \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QFormLayout \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qformlayout.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLayout \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsProxyWidget \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicsproxywidget.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicswidget.h \
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qgraphicsitem.h \
  C:/Qt/6.12.0/mingw_64/include/QtGui/qpainterpath.h \
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsScene \

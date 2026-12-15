@@ -1618,6 +1618,7 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj
  C:/Qt/6.12.0/mingw_64/include/QtCore/qversiontagging.h
  C:/Qt/6.12.0/mingw_64/include/QtCore/qxptype_traits.h
  C:/Qt/6.12.0/mingw_64/include/QtCore/qyieldcpu.h
+ C:/Qt/6.12.0/mingw_64/include/QtGui/QKeyEvent
  C:/Qt/6.12.0/mingw_64/include/QtGui/QMouseEvent
  C:/Qt/6.12.0/mingw_64/include/QtGui/QPainter
  C:/Qt/6.12.0/mingw_64/include/QtGui/QTransform
@@ -1668,13 +1669,15 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj
  C:/Qt/6.12.0/mingw_64/include/QtGui/qwindowdefs.h
  C:/Qt/6.12.0/mingw_64/include/QtGui/qwindowdefs_win.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QApplication
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/QComboBox
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QButtonGroup
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialog
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QDialogButtonBox
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QFormLayout
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsProxyWidget
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsScene
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGraphicsView
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QGridLayout
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QHBoxLayout
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QInputDialog
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLabel
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QLayout
@@ -1684,6 +1687,7 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QMessageBox
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QPushButton
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/QStackedWidget
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/QVBoxLayout
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractbutton.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractitemdelegate.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractitemview.h
@@ -1692,7 +1696,7 @@ CMakeFiles/BoardGames.dir/MainWindow.cpp.obj
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qabstractspinbox.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qapplication.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qboxlayout.h
- C:/Qt/6.12.0/mingw_64/include/QtWidgets/qcombobox.h
+ C:/Qt/6.12.0/mingw_64/include/QtWidgets/qbuttongroup.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialog.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  C:/Qt/6.12.0/mingw_64/include/QtWidgets/qformlayout.h
