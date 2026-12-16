@@ -1,24 +1,32 @@
 // File with team details and who did which part of the code
 SECTION:       S29
 
-ZIP_FILE:      A3_S29_Part1_Menna_20250144_20250193_20251201_20251258.zip
+ZIP_FILE:      A3_S29_Part2_Menna_20250144_20250193_20251201_20251258.zip
 
 ID1:           20250144
 NAME1:         Jana Abdelnaby Ali Mohamed
-FILES1:        Numerical_Game.h  ,   Numerical_Game.cpp
+FILES1:        SUS_Game.h,  SUS_Game.cpp,  Four-in-a-row_Game.h,  Four-in-a-row_Game.cpp,
+               Numerical_Game.h,   Numerical_Game.cpp,   Infinity_Game.h,   Infinity_Game.cpp,  console.cpp
+               MainWindow.h,  MainWindow.cpp,  Games.h,  Games.cpp
 
 ID2:           20250193
 NAME2:         Habiba Nader Hussein Ali 
-FILES2:        Numerical_Game.h  ,   Numerical_Game.cpp
+FILES2:        5_5_XO_Game.h,  5_5_XO_Game.cpp,  Word_Game.h,  Word_Game.cpp,
+               Numerical_Game.h,   Numerical_Game.cpp,   Infinity_Game.h,   Infinity_Game.cpp,  console.cpp
+               MainWindow.h,  MainWindow.cpp,  Games.h,  Games.cpp
 
 ID3:           20251201
 NAME3:         Seif El-Deen Ismail Mostafa
-FILES3:        Memory_Game.h     ,   Memory_Game.cpp
+FILES3:        Misere_Game.h,   Misere_Game.cpp,   Diamond_Game.h,   Diamond_Game.cpp
+               Memory_Game.h,   Memory_Game.cpp,   Infinity_Game.h,   Infinity_Game.cpp,  console.cpp
+               MainWindow.h,  MainWindow.cpp,  Games.h,  Games.cpp
 
 ID4:           20251258
 NAME4:         Ali Abdelhamid Ali Abdelhamid
-FILES4:        Memory_Game.h     ,   Memory_Game.cpp
+FILES4:        4_x_4_XO_Game.h,   4_x_4_XO_Game.cpp,   Pyramid_XO_Game.h,   Pyramid_XO_Game.cpp
+               Memory_Game.h,   Memory_Game.cpp,   Infinity_Game.h,    Infinity_Game.cpp,  console.cpp
+               MainWindow.h,  MainWindow.cpp,  Games.h,  Games.cpp
 
 GITHUB:        https://github.com/Ali-Abdelhamid100/Board-Game-Application.git
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+VIDEO_DESIGN:  https://drive.google.com/drive/folders/1Fi7SHZA3RE0c1COMEqBs3irzXvao3szc?usp=drive_link 
+VIDEO_GUI:     https://drive.google.com/drive/folders/1Fi7SHZA3RE0c1COMEqBs3irzXvao3szc?usp=drive_link    (leave blank if no GUI)
