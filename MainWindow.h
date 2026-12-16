@@ -58,6 +58,7 @@ private:
     void refresh();
     void cellClicked(int row, int col);
     void scheduleComputer();
+    void showResult();
 
     QStackedWidget* stack;
     Page *menu, *game;

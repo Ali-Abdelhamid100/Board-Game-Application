@@ -508,8 +508,101 @@ void MainWindow::cellClicked(int r, int c) {
     }
     ++generation;
     refresh();
-    if (session->over()) QMessageBox::information(this, "Game over", session->message());
+    if (session->over()) showResult();
     else scheduleComputer();
+}
+
+// Themed end-of-game window: winner (or draw) with Play Again / Main Menu
+void MainWindow::showResult() {
+    const QStringList lines = session->message().split('\n');
+    const bool isDraw = session->draw();
+    const QString marks[2] = {currentId == SUS ? "S" : currentId == NUMERICAL ? "Odd" : "X",
+                              currentId == SUS ? "U" : currentId == NUMERICAL ? "Even" : "O"};
+    const QString colors[2] = {"#6cc4ff", "#ffc857"};
+
+    QString name = lines[0];
+    if (name.endsWith(" wins!")) name.chop(6);
+    const int win = (!isDraw && name == setup[1].name && name != setup[0].name) ? 1 : 0;
+
+    QDialog d(this);
+    d.setWindowTitle("Game Over");
+    d.setFixedSize(470, 370);
+    d.setStyleSheet("QDialog{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #12325c,stop:1 #061428);"
+                    "border:2px solid #ffc857;}");
+    auto root = new QVBoxLayout(&d);
+    root->setContentsMargins(30, 24, 30, 24);
+    root->setSpacing(10);
+
+    auto text = [&](const QString& s, int px, const QString& color, bool bold) {
+        auto l = new QLabel(s);
+        l->setAlignment(Qt::AlignCenter);
+        l->setWordWrap(true);
+        l->setStyleSheet(QString("color:%1; font-size:%2px; font-weight:%3; background:transparent;")
+                             .arg(color).arg(px).arg(bold ? 700 : 400));
+        return l;
+    };
+    auto tile = [&](const QString& mark, const QString& color, int size) {
+        auto l = new QLabel(mark);
+        l->setAlignment(Qt::AlignCenter);
+        l->setFixedSize(size, size);
+        l->setStyleSheet(QString("color:%1; background:#143e6c; border:3px solid %1; border-radius:18px;"
+                                 "font-size:%2px; font-weight:700;")
+                             .arg(color).arg(mark.size() > 1 ? size / 4 : size / 2));
+        return l;
+    };
+
+    auto title = text(isDraw ? "IT'S A DRAW" : "VICTORY!", 36, "#ffc857", true);
+    title->setStyleSheet(title->styleSheet() + "font-style:italic; letter-spacing:3px;");
+    root->addWidget(title);
+
+    auto row = new QHBoxLayout;
+    row->addStretch();
+    if (isDraw) {
+        row->addWidget(tile(marks[0], colors[0], 84));
+        row->addWidget(tile(marks[1], colors[1], 84));
+    } else {
+        row->addWidget(tile(marks[win], colors[win], 110));
+    }
+    row->addStretch();
+    root->addLayout(row);
+
+    root->addWidget(text(isDraw ? "Nobody wins this round" : name, isDraw ? 20 : 30,
+                         isDraw ? "#ffffff" : colors[win], !isDraw));
+    if (!isDraw) root->addWidget(text("wins the game", 18, "#ffffff", false));
+    if (lines.size() > 1) root->addWidget(text(lines[1], 20, "#6cc4ff", true));
+    root->addStretch();
+
+    auto buttons = new QHBoxLayout;
+    auto again = new QPushButton("↻  Play Again");
+    auto menuBtn = new QPushButton("🏠  Main Menu");
+    for (auto b : {again, menuBtn}) {
+        b->setCursor(Qt::PointingHandCursor);
+        b->setMinimumHeight(44);
+    }
+    again->setDefault(true);
+    again->setStyleSheet("QPushButton{color:#ffc857; background:#1b4a80; border:2px solid #ffc857;"
+                         "border-radius:12px; font-size:18px; font-weight:700;}"
+                         "QPushButton:hover{background:#245c9c;}");
+    menuBtn->setStyleSheet("QPushButton{color:white; background:#102f57; border:2px solid #4a90d9;"
+                           "border-radius:12px; font-size:18px; font-weight:600;}"
+                           "QPushButton:hover{background:#18437a; border-color:#ffc857;}");
+    connect(again, &QPushButton::clicked, &d, [&d] { d.done(1); });
+    connect(menuBtn, &QPushButton::clicked, &d, [&d] { d.done(2); });
+    buttons->addWidget(again);
+    buttons->addWidget(menuBtn);
+    root->addLayout(buttons);
+
+    const int choice = d.exec();
+    if (choice == 1) {
+        ++generation;
+        session->restart();
+        refresh();
+        scheduleComputer();
+    } else if (choice == 2) {
+        ++generation;
+        session.reset();
+        stack->setCurrentWidget(menu);
+    }
 }
 
 void MainWindow::scheduleComputer() {
@@ -519,7 +612,7 @@ void MainWindow::scheduleComputer() {
         if (ticket != generation || !session) return;
         if (!session->playComputer()) return;
         refresh();
-        if (session->over()) QMessageBox::information(this, "Game over", session->message());
+        if (session->over()) showResult();
         else scheduleComputer();
     });
 }
